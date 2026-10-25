@@ -5,11 +5,6 @@ if exists("b:current_syntax")
     finish
 endif
 
-setlocal suffixesadd=.glos
-setlocal commentstring=//%s
-setlocal formatoptions+=cro/
-
-syntax clear
 syntax match glosOperator /[-+*/%<>=!~&|\$\^?]/
 syntax match glosConstant "\<[0-9][0-9_]*\(\.[0-9][0-9_]*\)\?\(e[0-9][0-9_]*\)\?\>"
 syntax match glosConstant "\<0b[0-1_]\+\>"
@@ -17,18 +12,18 @@ syntax match glosConstant "\<0o[0-7_]\+\>"
 syntax match glosConstant "\<0[xh][0-9a-fA-F_]\+\>"
 syntax match glosDelimiter "[,;:]\|->"
 
-syntax match glosKeyword "#\(if\|assert\|link\|embed\|import\|static\|thread\|private\|linkopt\|library\|reference\|\|location\|caller_location\|main\|platform\)\>"
+syntax match glosKeyword "#\(if\|assert\|link\|embed\|import\|static\|thread\|private\|linkopt\|library\|reference\|location\|caller_location\|main\|platform\)\>"
 syntax match glosComment "//.*"
 syntax region glosNComment contains=glosNComment start="/\*" end="\*/" fold
 
-syntax match glosHook "@\<[A-z_]\w*\>"
-syntax match glosField "\<[A-z_]\w*\>" contained
+syntax match glosHook "@\<[A-Za-z_]\w*\>"
+syntax match glosField "\<[A-Za-z_]\w*\>" contained
 syntax match glosString "\\.*"
 syntax match glosOperator "\." skipwhite skipnl nextgroup=glosField,glosFunction
 syntax match glosOperator "\.\."
 syntax match glosOperator "\.\.\."
 syntax match glosOperator ":\s*="
-syntax match glosFunction "\<[A-z_]\w*\s*("he=e-1
+syntax match glosFunction "\<[A-Za-z_]\w*\s*("he=e-1
 
 syntax match glosKeyword "\<operator\>" skipwhite skipnl nextgroup=glosOperatorEx
 syntax match glosOperatorEx /\[.\{-}\]/ contained
@@ -45,19 +40,19 @@ syntax region glosString contains=glosStringEscapeInvalid,glosStringEscape,glosS
 syntax region glosString contains=glosStringEscapeInvalid,glosStringEscape start="'" skip="\\\\\|\\'" end="'"
 syntax region glosStringInterpolation contained contains=TOP matchgroup=glosStringEscape start='\\{' end='}'
 
-highlight! link glosType Type
-highlight! link glosHook Constant
-highlight! link glosField Identifier
-highlight! link glosString String
-highlight! link glosKeyword Keyword
-highlight! link glosComment Comment
-highlight! link glosNComment Comment
-highlight! link glosConstant Number
-highlight! link glosFunction Function
-highlight! link glosOperator Operator
-highlight! link glosOperatorEx Operator
-highlight! link glosDelimiter Delimiter
-highlight! link glosStringEscape SpecialChar
-highlight! link glosStringEscapeInvalid Error
+highlight default link glosType Type
+highlight default link glosHook Constant
+highlight default link glosField Identifier
+highlight default link glosString String
+highlight default link glosKeyword Keyword
+highlight default link glosComment Comment
+highlight default link glosNComment Comment
+highlight default link glosConstant Number
+highlight default link glosFunction Function
+highlight default link glosOperator Operator
+highlight default link glosOperatorEx Operator
+highlight default link glosDelimiter Delimiter
+highlight default link glosStringEscape SpecialChar
+highlight default link glosStringEscapeInvalid Error
 
 let b:current_syntax = "glos"
