@@ -6,13 +6,14 @@ if exists("b:current_syntax")
 endif
 
 syntax match glosOperator /[-+*/%<>=!~&|\$\^?]/
-syntax match glosConstant "\<[0-9][0-9_]*\(\.[0-9][0-9_]*\)\?\(e[0-9][0-9_]*\)\?\>"
+syntax match glosConstant "\<[0-9][0-9_]*\(\.[0-9][0-9_]*\)\?\(e-\?[0-9][0-9_]*\)\?\>"
 syntax match glosConstant "\<0b[0-1_]\+\>"
 syntax match glosConstant "\<0o[0-7_]\+\>"
 syntax match glosConstant "\<0[xh][0-9a-fA-F_]\+\>"
 syntax match glosDelimiter "[,;:]\|->"
 
 syntax match glosKeyword "#\(if\|assert\|link\|embed\|import\|static\|thread\|private\|linkopt\|library\|reference\|location\|caller_location\|main\|platform\)\>"
+syntax match glosShebang "\%1l^#!/.*"
 syntax match glosComment "//.*"
 syntax region glosNComment contains=glosNComment start="/\*" end="\*/" fold
 
@@ -44,6 +45,7 @@ highlight default link glosType Type
 highlight default link glosHook Constant
 highlight default link glosField Identifier
 highlight default link glosString String
+highlight default link glosShebang PreProc
 highlight default link glosKeyword Keyword
 highlight default link glosComment Comment
 highlight default link glosNComment Comment
